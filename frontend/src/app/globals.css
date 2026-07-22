@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   DESIGN TOKEN — SATU-SATUNYA sumber warna UI, kini DUA tema (gelap default +
+   terang). Nilai mentah di :root (gelap) & :root[data-theme="light"] (terang);
+   @theme inline memetakan token Tailwind ke var mentah → ganti tema = ganti var,
+   semua utility ikut. Chart.js baca var mentah ini via lib/theme.ts cssVar().
+   Palet: graphite/gold (gelap) + paper/ochre (terang), naik=jade turun=koral.
+   ========================================================================== */
+:root {
+  --bg: #0e1213;
+  --panel: #161b1d;
+  --elevated: #20272a;
+  --line: #242c2f;
+  --edge: #3b4649;
+  --txt: #eae7de;
+  --muted: #97a6a4;
+  --up: #45c08e;
+  --down: #e4685a;
+  --accent: #d9a441;
+  --analyst: #b48ede;
+  --trader: #5bb8a8;
+  --amber: #e3b34c;
+}
+
+/* Tema TERANG — kontras teruji: txt/muted ≥4.5:1 di panel putih; aksen/naik/turun
+   digelapkan agar terbaca di latar terang (emas muda tak terbaca di putih). */
+:root[data-theme="light"] {
+  --bg: #f4f3ee;
+  --panel: #ffffff;
+  --elevated: #efece4;
+  --line: #e2dfd4;
+  --edge: #cdc9bb;
+  --txt: #1a1d1e;
+  --muted: #5c6665;
+  --up: #147a4b;      /* jade digelapkan → kontras ≥4.5:1 di putih (hijau susah di latar terang) */
+  --down: #c33f30;
+  --accent: #8a6212;  /* ochre digelapkan → ≥4.5:1 di putih */
+  --analyst: #6d3ac0;
+  --trader: #1c7264;
+  --amber: #8a6212;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-elevated: var(--elevated);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-txt: var(--txt);
+  --color-muted: var(--muted);
+  --color-up: var(--up);
+  --color-down: var(--down);
+  --color-accent: var(--accent);
+  --color-analyst: var(--analyst);
+  --color-trader: var(--trader);
+  --color-amber: var(--amber);
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
+}
+
+body {
+  background: var(--bg);
+  color: var(--txt);
+}
+
+/* transisi halus saat ganti tema (dihormati reduced-motion di bawah) */
+body, .themed { transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--edge); border-radius: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+/* Panah <details> bawaan diganti chevron milik komponen Expand */
+details.expand > summary { list-style: none; cursor: pointer; }
+details.expand > summary::-webkit-details-marker { display: none; }
+details.expand[open] > summary .chev { transform: rotate(90deg); }
+.chev { display: inline-block; transition: transform 150ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
