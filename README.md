@@ -5,8 +5,7 @@ peran prompt (Analyst + Trader/CTO) plus dewan pemungut suara opsional — yang 
 mengambil data harga live, berita lokal & global, lalu memprediksi arah (naik/turun) +
 persentase keyakinan + horizon hari, dan **paper-trading** (uang palsu) untuk mengukur diri.
 
-> Istilah jujur: ini **bukan** sistem multi-agent otonom. Lihat bagian
-> [Apakah ini "multi-agent"?](#apakah-ini-multi-agent) — jawabannya tidak, dan alasannya di sana.
+
 
 > ⚠️ **Bukan nasihat keuangan.** Prediksi bersifat probabilistik. Tidak ada jaminan profit.
 > Tujuan sistem ini: alat bantu keputusan + eksperimen yang bisa kita tune terus tiap hari.
