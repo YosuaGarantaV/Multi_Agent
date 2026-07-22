@@ -96,21 +96,7 @@ Key provider (NVIDIA/GitHub/Groq/Cerebras/GLM/Gemini/Mistral/OpenRouter) diisi d
 peran mana pun jalan selama minimal satu key di rantainya ada. Untuk hemat kuota / tes tanpa API,
 set `USE_LLM=false` → pipeline pakai mesin heuristik (tetap menghasilkan prediksi & trade).
 
----
 
-## Tuning harian (alur kerja dengan Claude)
-
-1. Biarkan engine jalan seharian (agen otomatis tiap `AGENT_CYCLE_MIN` menit).
-2. Sore/malam buka **Laporan harian** (tombol di dashboard) atau `http://localhost:8800/api/report`.
-   Laporan juga otomatis tersimpan di `data/logs/report_YYYYMMDD.md`.
-3. Kirim isi laporan itu ke Claude → Claude menganalisis win-rate, prediksi yang meleset,
-   dan menyarankan perbaikan aturan di **`app/agents/knowledge.py`**.
-4. Ulangi sampai akurasi membaik.
-
-Log lengkap aktivitas agen ada di tabel `agent_logs` (tampil live di dashboard) dan
-file `data/logs/engine.log`.
-
----
 
 ## Konfigurasi penting (`.env`)
 | Variabel | Arti |
